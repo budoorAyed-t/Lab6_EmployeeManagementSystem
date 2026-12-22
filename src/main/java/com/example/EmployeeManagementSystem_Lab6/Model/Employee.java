@@ -25,7 +25,7 @@ public class Employee {
     @Pattern(regexp = "^(05)([0-9])*$", message = "Phone number must start with '05', and only contain digits.")
     private String phoneNumber;
     @NotNull(message = "Employee age must not be empty.")
-    @Min(value = 26, message = "Employee age must be greater than 25.")
+    @Min(value = 26, message = "Employee age must be greater than 25 years.")
     private int age;
     @NotEmpty(message = "Employee position must not be empty.")
     @Pattern(regexp = "^((?i)supervisor(?-i))|((?i)coordinator(?-i))$",
