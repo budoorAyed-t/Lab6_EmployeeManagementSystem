@@ -26,6 +26,7 @@ public class Employee {
     private String phoneNumber;
     @NotNull(message = "Employee age must not be empty.")
     @Min(value = 26, message = "Employee age must be greater than 25 years.")
+    @Max(value = 79, message = "Employee age must be less than 80 years.")
     private int age;
     @NotEmpty(message = "Employee position must not be empty.")
     @Pattern(regexp = "^((?i)supervisor(?-i))|((?i)coordinator(?-i))$",

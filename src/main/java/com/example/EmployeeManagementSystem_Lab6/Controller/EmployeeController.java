@@ -163,10 +163,11 @@ public class EmployeeController {
             return ResponseEntity.status(400).body(new ApiResponse("No employee with the ID '"+empID+"' was found."));
         }
         for (Employee employee: employees){
-            if (employee.getID().equals(reqID)){
-                if (!employee.getPosition().equalsIgnoreCase("supervisor")){
+            if (employee.getID().equals(reqID)) {
+                if (!employee.getPosition().equalsIgnoreCase("supervisor")) {
                     return ResponseEntity.status(400).body(new ApiResponse("Invalid request, the 'change employee position' request can only be processed by a supervisor."));
                 }
+            }
                 if (employee.getID().equals(empID)){
                     if (employee.getAge() < 30 ){
                         return ResponseEntity.status(400).body(new ApiResponse("Invalid request, the employee age must be at least 30 years old."));
@@ -177,7 +178,7 @@ public class EmployeeController {
                     employee.setPosition("supervisor");
                 }
             }
-        }
+
         return ResponseEntity.status(200).body(new ApiResponse("The employee position with the ID '"+empID+"' has been changed to 'Supervisor' successfully."));
     }
 }
